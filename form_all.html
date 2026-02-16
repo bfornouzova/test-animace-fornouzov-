@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animovaný formulář</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="moving-text">
+    🚗 Jedoucí formulář 🚗
+  </div>
+
+  <form action="#" method="post" id="myForm">
+   
+    <label for="name">Jméno:</label>
+    <input type="text" id="name" name="name" placeholder="Zadej jméno" required>
+
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" placeholder="např. student@skola.cz">
+
+    <label for="password">Heslo:</label>
+    <input type="password" id="password" name="pass" placeholder="Zadej heslo">
+
+    <label for="date">Datum:</label>
+    <input type="date" id="date" name="date"
+           value="2024-01-01"
+           min="2023-01-01"
+           max="2025-12-31">
+
+    <label for="range">Rozsah:</label>
+    <input type="range" id="range" name="range"
+           value="50" min="0" max="100">
+
+    <label for="week">Týden:</label>
+    <input type="week" id="week" name="week">
+
+    <label for="dance">Vyber tanec:</label>
+    <select id="dance" name="dance">
+      <option value="waltz">Waltz</option>
+      <option value="salsa">Salsa</option>
+      <option value="tango">Tango</option>
+    </select>
+
+    <label>
+      <input type="checkbox" name="consent" required>
+      Souhlasím se zpracováním údajů
+    </label>
+
+    <p>Vyber si oblíbenou hudbu:</p>
+
+    <div class="music-box">
+      <label>
+        <input type="radio" name="music" value="funeral doom">
+        Funeral Doom
+      </label>
+
+      <label>
+        <input type="radio" name="music" value="rock">
+        Rock
+      </label>
+
+      <label>
+        <input type="radio" name="music" value="brass">
+        Brass band
+      </label>
+    </div>
+
+    <button type="submit">Odeslat</button>
+    <input type="reset" value="Resetovat formulář" id="resetBtn">
+
+  </form>
+
+  <div id="gear">⚙</div>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const gear = document.getElementById("gear");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      gear.classList.add("active");
+    });
+  </script>
+
+</body>
+</html>
+
